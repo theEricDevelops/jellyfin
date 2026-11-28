@@ -376,6 +376,13 @@ public class ItemsController : BaseJellyfinApiController
                     ? ids.Concat(searchResultScores.Keys).Distinct().ToArray()
                     : searchResultScores.Keys.ToArray();
             }
+            else if (ids.Length == 0)
+            {
+                // The search providers, including the database fallback, found nothing. Running the term through the
+                // item query again would repeat the same name search with a much more expensive query (all columns,
+                // DISTINCT, a separate count) and still find nothing, so answer with an empty result right away.
+                return new QueryResult<BaseItemDto>(startIndex, 0, Array.Empty<BaseItemDto>());
+            }
         }
 
         var query = new InternalItemsQuery(user)
