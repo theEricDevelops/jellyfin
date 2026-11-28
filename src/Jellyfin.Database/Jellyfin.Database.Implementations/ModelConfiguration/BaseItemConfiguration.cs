@@ -72,6 +72,10 @@ public class BaseItemConfiguration : IEntityTypeConfiguration<BaseItemEntity>
         builder.HasIndex(e => new { e.Type, e.TopParentId, e.SortName });
         // NextUp: per-series episode ordering (index seek + range scan on season/episode)
         builder.HasIndex(e => new { e.Type, e.SeriesPresentationUniqueKey, e.ParentIndexNumber, e.IndexNumber });
+        // Name search (SqlSearchProvider): holds every column the search query reads, Id included, so it is answered
+        // from this index alone. Without it SQLite reads each row of the type (e.g. every episode) from the table.
+        builder.HasIndex(e => new { e.Type, e.TopParentId, e.IsVirtualItem, e.OwnerId, e.ExtraType, e.CleanName, e.OriginalTitle, e.SortName, e.PrimaryVersionId, e.Id })
+            .HasDatabaseName("IX_BaseItems_Search");
         // ByName queries: WHERE Type = X AND CleanName IN (...)
         builder.HasIndex(e => new { e.Type, e.CleanName });
         // Latest TV: GROUP BY SeriesName
