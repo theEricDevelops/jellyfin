@@ -11,8 +11,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Jellyfin.Database.Providers.Sqlite.Migrations
 {
     [DbContext(typeof(JellyfinDbContext))]
-    [Migration("20261128180331_AddSearchCoveringIndexes")]
-    partial class AddSearchCoveringIndexes
+    [Migration("20261128190520_AddCoveringIndexes")]
+    partial class AddCoveringIndexes
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -421,6 +421,9 @@ namespace Jellyfin.Database.Providers.Sqlite.Migrations
                     b.HasIndex("IsFolder", "TopParentId", "IsVirtualItem", "PresentationUniqueKey", "DateCreated");
 
                     b.HasIndex("Type", "TopParentId", "IsVirtualItem", "PresentationUniqueKey", "DateCreated");
+
+                    b.HasIndex("PresentationUniqueKey", "Type", "TopParentId", "OwnerId", "ExtraType", "PrimaryVersionId", "CleanName", "Id")
+                        .HasDatabaseName("IX_BaseItems_PresentationUniqueKeyCover");
 
                     b.HasIndex("Type", "TopParentId", "IsVirtualItem", "OwnerId", "ExtraType", "CleanName", "OriginalTitle", "SortName", "PrimaryVersionId", "Name", "Id")
                         .HasDatabaseName("IX_BaseItems_Search");

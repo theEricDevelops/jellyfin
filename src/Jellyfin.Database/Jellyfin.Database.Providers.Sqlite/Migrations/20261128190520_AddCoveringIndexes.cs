@@ -5,11 +5,16 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Jellyfin.Database.Providers.Sqlite.Migrations
 {
     /// <inheritdoc />
-    public partial class AddSearchCoveringIndexes : Migration
+    public partial class AddCoveringIndexes : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
+            migrationBuilder.CreateIndex(
+                name: "IX_BaseItems_PresentationUniqueKeyCover",
+                table: "BaseItems",
+                columns: new[] { "PresentationUniqueKey", "Type", "TopParentId", "OwnerId", "ExtraType", "PrimaryVersionId", "CleanName", "Id" });
+
             migrationBuilder.CreateIndex(
                 name: "IX_BaseItems_Search",
                 table: "BaseItems",
@@ -26,6 +31,10 @@ namespace Jellyfin.Database.Providers.Sqlite.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.Sql("DROP INDEX IF EXISTS \"IX_Peoples_NameLowerCover\";");
+
+            migrationBuilder.DropIndex(
+                name: "IX_BaseItems_PresentationUniqueKeyCover",
+                table: "BaseItems");
 
             migrationBuilder.DropIndex(
                 name: "IX_BaseItems_Search",

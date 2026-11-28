@@ -419,6 +419,9 @@ namespace Jellyfin.Server.Implementations.Migrations
 
                     b.HasIndex("Type", "TopParentId", "IsVirtualItem", "PresentationUniqueKey", "DateCreated");
 
+                    b.HasIndex("PresentationUniqueKey", "Type", "TopParentId", "OwnerId", "ExtraType", "PrimaryVersionId", "CleanName", "Id")
+                        .HasDatabaseName("IX_BaseItems_PresentationUniqueKeyCover");
+
                     b.HasIndex("Type", "TopParentId", "IsVirtualItem", "OwnerId", "ExtraType", "CleanName", "OriginalTitle", "SortName", "PrimaryVersionId", "Name", "Id")
                         .HasDatabaseName("IX_BaseItems_Search");
 
